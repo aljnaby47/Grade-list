@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">سجل المدرس</string>
+    <string name="title_activity_main">سجل المدرس</string>
+    <string name="package_name">com.grader100.teachergradebook</string>
+    <string name="custom_url_scheme">com.grader100.teachergradebook</string>
+</resources>

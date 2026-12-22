@@ -1,0 +1,8 @@
+{
+  "name": "Remix سجل المدرس",
+  "description": "السجل الالكتروني للمدرس لمتابعة درجات الطلاب وتقييم أدائهم الدراسي بشكل دوري. مع توفير رسوم بيانية توضح مستوى التقدم الأكاديمي لكل طالب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

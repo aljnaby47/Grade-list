@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account credentials and profile details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "username": { "type": "string", "maxLength": 50 },
+        "passwordHash": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "displayName", "username", "passwordHash"]
+    },
+    "UsernameRecord": {
+      "title": "UsernameRecord",
+      "description": "Global unique username reservations",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "username"]
+    },
+    "UserData": {
+      "title": "UserData",
+      "description": "Synchronized gradebook records and academic data for a teacher",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "years": { "type": "array" },
+        "structure": { "type": "object" },
+        "scores": { "type": "object" },
+        "studentNotes": { "type": "array" },
+        "weeklySchedule": { "type": "object" },
+        "examPapers": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid"]
+    }
+  },
+  "firestore": {
+    "/usernames/{username}": {
+      "schema": "UsernameRecord",
+      "description": "Unique username index"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    },
+    "/user_data/{userId}": {
+      "schema": "UserData",
+      "description": "Cloud synced gradebook records"
+    }
+  }
+}
