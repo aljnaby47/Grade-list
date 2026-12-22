@@ -4,6 +4,7 @@ package com.grader100.teachergradebook;
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
@@ -21,8 +22,10 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(AndroidDownloaderPlugin.class);
         super.onCreate(savedInstanceState);
+
         configureSystemBars();
         configureWebView();
+        applySystemBarInsetsToContent();
     }
 
     private void configureSystemBars() {
@@ -32,10 +35,45 @@ public class MainActivity extends BridgeActivity {
         getWindow().setNavigationBarColor(Color.parseColor("#0f172a"));
 
         WindowInsetsControllerCompat controller =
-            new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
+            new WindowInsetsControllerCompat(
+                getWindow(), getWindow().getDecorView()
+            );
 
         controller.setAppearanceLightStatusBars(false);
         controller.setAppearanceLightNavigationBars(false);
+    }
+
+    private void applySystemBarInsetsToContent() {
+        View content = findViewById(android.R.id.content);
+        if (content == null) return;
+
+        content.setBackgroundColor(Color.parseColor("#1e3a8a"));
+
+        final int left = content.getPaddingLeft();
+        final int top = content.getPaddingTop();
+        final int right = content.getPaddingRight();
+        final int bottom = content.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(
+            content, (view, windowInsets) -> {
+
+                Insets insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout()
+                );
+
+                view.setPadding(
+                    left + insets.left,
+                    top + insets.top,
+                    right + insets.right,
+                    bottom + insets.bottom
+                );
+
+                return WindowInsetsCompat.CONSUMED;
+            }
+        );
+
+        ViewCompat.requestApplyInsets(content);
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -51,22 +89,5 @@ public class MainActivity extends BridgeActivity {
         settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setTextZoom(100);
-
-        ViewCompat.setOnApplyWindowInsetsListener(webView, (view, windowInsets) -> {
-            Insets insets = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-            );
-
-            view.setPadding(
-                0,
-                insets.top,
-                0,
-                insets.bottom
-            );
-
-            return windowInsets;
-        });
-
-        ViewCompat.requestApplyInsets(webView);
     }
 }
